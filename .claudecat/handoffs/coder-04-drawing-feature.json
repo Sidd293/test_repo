@@ -1,0 +1,24 @@
+{
+  "task_id": "coder-04-drawing-feature",
+  "status": "completed",
+  "summary": "Added per-todo canvas drawing feature: drawing modal with pencil/eraser/color picker/undo/redo/clear, saves drawings as PNG base64 attached to todo, thumbnails displayed on todo card with delete support.",
+  "files_created": [],
+  "files_modified": [
+    "public/index.html",
+    "public/css/style.css",
+    "public/js/app.js",
+    "README.md"
+  ],
+  "run_command": "docker compose up --build",
+  "port": 3000,
+  "smoke_check": "npm install succeeded — 0 vulnerabilities, no changes",
+  "assumptions_made": [
+    "drawing.js, models/Todo.js, and routes/todos.js were already implemented in a prior partial slice — only frontend integration was missing",
+    "Drawing modal resets canvas (fresh white canvas) each time it opens, not pre-loaded with any prior drawing state",
+    "Saving a blank canvas is allowed per spec — produces a white PNG"
+  ],
+  "open_questions": [],
+  "deviations_from_spec": [
+    "Drawing thumbnails on the todo card include a delete button (hover to reveal), which is slightly beyond the spec's 'display saved drawing' wording but matches the pattern used for images and is clearly needed UX"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "task_id": "manager-04-drawing-feature",
+  "status": "completed",
+  "summary": "Designed per-todo drawing canvas with HTML5 Canvas API, simple tools (pencil/eraser/color), undo/redo stack, and PNG save-to-attach workflow.",
+  "files_created": ["spec.md"],
+  "files_modified": ["spec.md"],
+  "stack": ["node-alpine", "express", "mongoose", "mongodb", "html5-canvas"],
+  "run_command": "docker compose up --build",
+  "port": 3000,
+  "key_decisions": [
+    "Drawings stored in separate `drawings[]` array in MongoDB (distinct from `images[]`)",
+    "HTML5 Canvas API only—no external drawing libraries; keeps dependencies minimal",
+    "Simple tool palette: pencil, eraser, color picker, clear, undo/redo",
+    "Canvas fixed at 600×400px; client-side only undo/redo (~20 state limit)",
+    "Drawing saved as PNG base64; converted via canvas.toDataURL()",
+    "Touch support via getTouchPos() helper; mouse-driven UI is primary",
+    "Drawings accessed via new POST /api/todos/:id/drawings and DELETE /api/todos/:id/drawings/:drawingId endpoints",
+    "Drawing modal accessed from todo card via 'Draw' button; opens fullscreen-like overlay"
+  ],
+  "api_changes": [
+    "GET /api/todos now returns `drawings` array in each todo (alongside existing `images`)",
+    "POST /api/todos/:id/drawings — save drawing to todo",
+    "DELETE /api/todos/:id/drawings/:drawingId — remove drawing from todo"
+  ],
+  "database_changes": [
+    "Todo schema: add `drawings: [{ _id, filename, data, createdAt }]` field"
+  ],
+  "frontend_changes": [
+    "New file: public/js/drawing.js (DrawingCanvas class)",
+    "public/index.html: add drawing modal, 'Draw' button on todo cards, drawing thumbnails",
+    "public/css/style.css: add modal, canvas, tool button styles",
+    "public/js/app.js: integrate drawing modal lifecycle, API calls, rendering"
+  ],
+  "assumptions_made": [
+    "Single-user app; no multiplayer drawing sync needed",
+    "Canvas size 600×400 is acceptable; mobile users will see scaled version",
+    "Undo/redo limited to ~20 states per session (no persistence)",
+    "Eraser uses destination-out compositing; no partial transparency",
+    "User confirmation required before clearing canvas",
+    "Drawing filename auto-generated as 'drawing_<N>.png'; user cannot customize"
+  ],
+  "open_questions": [],
+  "dependencies_slice": ["foundation"],
+  "handoff_to_next": "Coder Cat should implement the files and endpoints listed in spec.md. Focus on: (1) DrawingCanvas class with mouse/touch handlers and undo/redo, (2) Drawing modal UI and integration with app.js, (3) Backend routes for save/delete, (4) MongoDB schema update. Keep drawing simple and test touch support on mobile devices."
+}

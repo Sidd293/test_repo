@@ -1,0 +1,105 @@
+{
+  "goal": "Build a single-user todo app with rich text editing, image uploads, drawing capabilities, and glassmorphic dark/light theming.",
+  "strategy": "Start with core todo CRUD and priority/status tracking. Layer in rich text editing, then image management, then drawing. Finish with glassmorphism theming. Each slice is independently valuable and builds on the previous.",
+  "slices": [
+    {
+      "id": "foundation",
+      "priority": 1,
+      "title": "Foundation: Core Todo CRUD with Priority & Status",
+      "description": "Build a working todo app with create/read/update/delete, priority field (low/medium/high), and status field (todo/in-progress/done). Simple list view with inline editing. Basic styling.",
+      "user_value": "Can organize tasks by priority and track their completion status",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "Add/delete todos",
+        "Edit todo title and mark status (todo/in-progress/done)",
+        "Filter or display priority level (low/medium/high)",
+        "Data persists on refresh (localStorage or DB)",
+        "App is visually functional and navigable"
+      ],
+      "manager_notes": "This slice establishes the app skeleton. Keep scope tight: no rich text, no images, no drawing yet. Focus on the data model and basic UI that subsequent slices will enhance.",
+      "coder_notes": "Set up project structure (frontend framework choice), data schema for todo (id, title, description, priority, status, createdAt), CRUD operations, and a simple list view. Use localStorage for persistence initially.",
+      "devops_notes": "No deployment yet. This runs locally. Ensure build/dev server is working and hot-reload enabled."
+    },
+    {
+      "id": "rich-text-editor",
+      "priority": 2,
+      "title": "Rich Text Editor for Todo Descriptions",
+      "description": "Replace plain text descriptions with a rich text editor. Support bold, italic, underline, headings, lists, code blocks, tables, and links/embeds. Display rich text in todo view.",
+      "user_value": "Can format todo descriptions for clarity and better organization (e.g., notes, subpoints, code snippets)",
+      "depends_on": ["foundation"],
+      "acceptance_criteria": [
+        "Rich text editor appears in todo creation/edit modal",
+        "Bold, italic, underline formatting works",
+        "Headings (h1-h3), bullet lists, numbered lists supported",
+        "Code blocks with syntax highlighting",
+        "Tables insertable and editable",
+        "Links insertable and clickable",
+        "Rich text displays correctly in todo view",
+        "Content persists across refreshes"
+      ],
+      "manager_notes": "Choose a battle-tested rich text library (e.g., TipTap, Draft.js, Slate). This slice focuses on description editing only—don't add image/embed features yet (save for Slice 3).",
+      "coder_notes": "Integrate rich text editor library. Update todo schema to store HTML/JSON from editor. Implement toolbar UI for formatting. Test rendering in todo list and detail views.",
+      "devops_notes": "Add editor library to dependencies. No new deployment changes yet."
+    },
+    {
+      "id": "image-management",
+      "priority": 3,
+      "title": "Image Upload & Gallery",
+      "description": "Add image upload capability. Attach images to todos, display inline in rich text, and maintain a dedicated image gallery view. Support drag-and-drop uploads.",
+      "user_value": "Can enrich todos with visuals and have a central gallery to browse all uploaded images",
+      "depends_on": ["foundation", "rich-text-editor"],
+      "acceptance_criteria": [
+        "Upload images via file picker or drag-and-drop",
+        "Attach images to todo (stored with todo data)",
+        "Insert images inline into rich text descriptions",
+        "Images display in todo view (inline and attached)",
+        "Dedicated gallery page showing all uploaded images",
+        "Images persist (localStorage with base64 or file API)",
+        "Basic image preview in gallery"
+      ],
+      "manager_notes": "Keep image storage simple (localStorage with base64 or IndexedDB initially). Don't over-engineer—single user means no server needed. Gallery should be a simple grid view.",
+      "coder_notes": "Implement file input + drag-drop handlers. Store images as base64 or blob URLs. Update todo schema to include imageArray. Add gallery view that fetches all images. Integrate image insertion into rich text editor toolbar.",
+      "devops_notes": "Monitor localStorage size limits; may need IndexedDB if users upload many images. No server required yet."
+    },
+    {
+      "id": "drawing-feature",
+      "priority": 4,
+      "title": "Per-Todo Drawing Canvas",
+      "description": "Add a canvas drawing tool to individual todos. Users can sketch, draw, erase. Save drawings as images and attach to the todo.",
+      "user_value": "Can sketch ideas, diagrams, or quick doodles directly on todos without leaving the app",
+      "depends_on": ["foundation"],
+      "acceptance_criteria": [
+        "Drawing canvas accessible from todo (modal or inline)",
+        "Pencil/brush tool with color picker",
+        "Eraser tool",
+        "Clear canvas option",
+        "Save drawing as image and attach to todo",
+        "Display saved drawing in todo view",
+        "Undo/redo for drawing actions"
+      ],
+      "manager_notes": "Keep drawing simple—basic pencil, eraser, color picker, and undo/redo. Don't build a full design tool. Focus on quick sketching UX.",
+      "coder_notes": "Use HTML5 Canvas API. Create a drawing component with mouse/touch event handlers. Implement undo stack. Save canvas as PNG/image and attach to todo data. Consider touch support for mobile.",
+      "devops_notes": "No external dependencies required; Canvas API is built-in. Monitor performance on low-end devices."
+    },
+    {
+      "id": "theming",
+      "priority": 5,
+      "title": "Glassmorphism & Dark/Light Theme",
+      "description": "Apply glassmorphism design system with dark and light theme toggle. Update all components to use glassmorphic elements (frosted glass, backdrop blur, transparency). Persistent theme preference.",
+      "user_value": "Beautiful, personalized interface that respects the user's aesthetic preference and reduces eye strain",
+      "depends_on": ["foundation", "rich-text-editor", "image-management", "drawing-feature"],
+      "acceptance_criteria": [
+        "Dark and light theme toggle visible and functional",
+        "All components use glassmorphic styling (blur, transparency, subtle shadows)",
+        "Color palette matches glassmorphism aesthetic",
+        "Theme preference persists across sessions",
+        "Good contrast and readability in both themes",
+        "Smooth transitions when switching themes",
+        "Mobile responsive with glassmorphism intact"
+      ],
+      "manager_notes": "This is the polish slice—it ties everything together visually. Use CSS variables for theming to make dark/light switching clean. Glassmorphism requires careful color selection to maintain readability.",
+      "coder_notes": "Set up CSS variable system for colors, blur, opacity. Create theme context/provider. Update all components to use glassmorphic patterns (e.g., semi-transparent backgrounds with backdrop-filter: blur). Test contrast ratios for accessibility.",
+      "devops_notes": "No deployment changes; purely frontend styling."
+    }
+  ]
+}

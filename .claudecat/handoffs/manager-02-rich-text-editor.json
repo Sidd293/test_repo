@@ -1,0 +1,48 @@
+{
+  "task_id": "manager-02-rich-text-editor",
+  "status": "completed",
+  "summary": "Designed Rich Text Editor integration for Slice #2. Quill.js selected for vanilla JS + CDN compatibility. Todo schema updated to store HTML descriptions. Frontend receives Quill editor in create/edit modal with toolbar for bold, italic, underline, headings, lists, code blocks, and links. Display logic sanitizes and renders HTML in todo list. No new API endpoints; backward compatible with Slice #1.",
+  "files_created": [
+    "spec.md"
+  ],
+  "files_to_modify": [
+    "models/Todo.js (description field already String; no schema changes needed—will store HTML)",
+    "public/index.html (add Quill CDN; editor container in modal)",
+    "public/css/style.css (Quill toolbar and editor styling)",
+    "public/js/app.js (integrate editor; render HTML safely)",
+    "public/js/editor.js (new: Quill instance management)"
+  ],
+  "stack": [
+    "node-alpine",
+    "express",
+    "mongoose",
+    "mongodb",
+    "quill-js-cdn"
+  ],
+  "run_command": "docker compose up --build",
+  "port": 3000,
+  "architecture_decisions": [
+    "Chose Quill.js (CDN) over TipTap/Draft.js/Slate because spec mandates 'no build step, vanilla JS'. Quill is battle-tested and feature-complete for required formatting.",
+    "Description field remains String in schema; stores HTML instead of plain text. No schema restructuring needed.",
+    "No new API endpoints. PUT /api/todos/:id already handles description updates.",
+    "Toolbar configured with: bold, italic, underline, strikethrough, h1-h3 headings, bullet/numbered lists, blockquote, code block, link. Table module optional.",
+    "HTML rendering in todo list uses innerHTML after validation (or DOMPurify). Prevents XSS.",
+    "Theme colors via CSS variables—Quill toolbar inherits --surface, --accent, etc. for seamless dark/light switching in Slice #5."
+  ],
+  "assumptions_made": [
+    "Slice #1 (foundation) is complete and deployed. Slice #2 builds on existing todo CRUD and MongoDB persistence.",
+    "Users accept slight UI change: textarea replaced with Quill editor in modal.",
+    "Single-user app, so no XSS concerns from user-to-user content; basic sanitization acceptable.",
+    "Quill CDN (jsDelivr or cdnjs) is reliable and available in deployment environment.",
+    "description field maxlength increased from 2000 to 5000 to accommodate HTML markup (e.g., <strong>, <em>, <ul>, etc.)."
+  ],
+  "open_questions": [],
+  "implementation_notes": {
+    "backend": "No changes to server.js or routes. Todo.js schema already supports String description. If desired, add `sanitize-html` npm package for XSS prevention on server side (optional; can validate client-side).",
+    "frontend_editor": "Quill instance created in modal on edit/create. getContents().html used to extract HTML on save. setContents(html) used on load to populate editor.",
+    "frontend_display": "Loop through todos; render description as innerHTML with basic tag allowlist or DOMPurify. Fallback to plain text if description is not HTML.",
+    "styling": "Quill Snow theme CSS loaded from CDN. Custom overrides in style.css for toolbar button colors (use --accent), content background (--surface), etc.",
+    "testing": "Verify bold/italic/lists render; verify links are clickable; verify old plain-text descriptions still display; verify HTML persists across refresh (MongoDB fetch); test theme toggle with editor visible."
+  },
+  "handoff_to_next": "Coder Cat should implement the files listed in files_to_modify. After implementation, verify: (1) Quill editor appears and is editable in create/edit modal. (2) All formatting buttons work. (3) Formatted content is saved to MongoDB and re-loaded on refresh. (4) HTML renders safely in todo list (no XSS). (5) App is still runnable after changes. Once complete, Slice #3 (Image Management) can proceed with file upload integration."
+}

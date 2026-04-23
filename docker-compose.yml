@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    environment:
+      - MONGODB_URI=mongodb://db:27017/appdb
+    depends_on:
+      - db
+    restart: unless-stopped
+  db:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+    restart: unless-stopped
+
+volumes:
+  mongo-data:

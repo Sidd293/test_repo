@@ -1,0 +1,69 @@
+{
+  "task_id": "manager-03-image-management",
+  "status": "completed",
+  "summary": "Designed Slice #3 (Image Upload & Gallery) for todo app. Extended MongoDB schema with images array, designed new REST endpoints for image upload/delete/gallery-fetch, planned Quill image module integration, and outlined gallery grid UI.",
+  "files_created": [
+    "spec.md"
+  ],
+  "files_to_modify": [
+    "models/Todo.js",
+    "routes/todos.js",
+    "public/index.html",
+    "public/css/style.css",
+    "public/js/app.js",
+    "public/js/editor.js"
+  ],
+  "stack": [
+    "node-alpine",
+    "express",
+    "mongoose",
+    "mongodb",
+    "quill-js",
+    "vanilla-js-frontend"
+  ],
+  "run_command": "docker compose up --build",
+  "port": 3000,
+  "assumptions_made": [
+    "Store images as base64 in MongoDB (simpler than client-side localStorage given persistent todo data already in DB)",
+    "Single user means no auth, no image access control, no CDN needed",
+    "File size monitoring via MongoDB document size (no hard limit enforced upfront)",
+    "Quill image module will be configured with custom handler to POST to /api/todos/:id/images before inserting",
+    "Gallery view is a new frontend page/tab, not a modal",
+    "Image deletion removes image from todo.images array; todo itself remains",
+    "Inline images in rich text use base64 data URLs (same as attached images)"
+  ],
+  "open_questions": [],
+  "dependencies_on_previous_slices": [
+    "Slice #1: Core CRUD, MongoDB connection, Express routes",
+    "Slice #2: Quill.js integration, HTML description storage"
+  ],
+  "new_concepts": [
+    "Image array field in todo document",
+    "File upload handlers (FormData or base64 encoding)",
+    "Quill image module with custom handler",
+    "Gallery view (aggregate all images across todos)",
+    "Base64 data URLs for image storage"
+  ],
+  "key_api_changes": {
+    "new_endpoints": [
+      "POST /api/todos/:id/images (upload image to todo)",
+      "DELETE /api/todos/:id/images/:imageId (delete image from todo)",
+      "GET /api/gallery (fetch all images for gallery view)"
+    ],
+    "modified_endpoints": [
+      "GET /api/todos (now returns images array in each todo)",
+      "POST /api/todos (images field optional, defaults to [])",
+      "PUT /api/todos/:id (can update images array)",
+      "DELETE /api/todos/:id (cascades to delete all attached images)"
+    ]
+  },
+  "ui_changes": [
+    "Add gallery view/page with grid of all images",
+    "Add image upload zone (file picker + drag-drop) to todo create/edit modal",
+    "Add image attachment display below each todo title (thumbnail grid)",
+    "Add image delete button to attached images",
+    "Quill toolbar extended with image insertion button",
+    "Navigation tabs: Home (todos list) + Gallery"
+  ],
+  "handoff_to_next": "Coder Cat should implement the files listed in spec.md. Priority: (1) Update Todo.js schema, (2) Add API endpoints in routes/todos.js, (3) Build gallery view + image upload UI in index.html, (4) Style gallery grid in style.css, (5) Implement file upload/drag-drop handlers in app.js, (6) Configure Quill image module in editor.js. After implementation, test: file upload, drag-drop, inline image insertion, gallery display, image deletion, page persistence."
+}

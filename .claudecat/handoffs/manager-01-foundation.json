@@ -1,0 +1,37 @@
+{
+  "task_id": "manager-01-foundation",
+  "status": "completed",
+  "summary": "Designed Slice #1 (Foundation): Core todo CRUD with priority/status fields, Express backend with MongoDB, and vanilla JS frontend. App runs in Docker with persistent data storage.",
+  "files_created": [
+    "spec.md"
+  ],
+  "stack": [
+    "node-20-alpine",
+    "express",
+    "mongoose",
+    "mongodb-7",
+    "vanilla-js"
+  ],
+  "run_command": "docker compose up --build",
+  "port": 3000,
+  "assumptions_made": [
+    "Mapped roadmap's 'localStorage persistence' to MongoDB (mandatory stack requirement); behavior is the same (data persists across refreshes)",
+    "Single-user app requires no authentication or user management",
+    "Docker volume for MongoDB persists data across container restarts",
+    "Frontend served statically by Express; no build step needed for vanilla JS",
+    "Basic styling in Slice #1; glassmorphism design deferred to Slice #5"
+  ],
+  "open_questions": [],
+  "handoff_to_next": "Coder Cat should implement the files listed in spec.md: server.js (Express + MongoDB connection), routes/todos.js (CRUD endpoints), models/Todo.js (Mongoose schema), public/index.html (form + list), public/css/style.css (basic layout), public/js/app.js (fetch calls + DOM updates), Dockerfile, docker-compose.yml, package.json. After coding, test all CRUD operations and verify data persists on docker compose restart.",
+  "slice_context": {
+    "slice_id": "foundation",
+    "slice_title": "Core Todo CRUD with Priority & Status",
+    "acceptance_criteria": [
+      "Add/delete todos",
+      "Edit todo title and mark status (todo/in-progress/done)",
+      "Filter or display priority level (low/medium/high)",
+      "Data persists on refresh (MongoDB via Docker)",
+      "App is visually functional and navigable"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "task_id": "coder-03-image-management",
+  "status": "completed",
+  "summary": "Added image upload (file picker + drag-and-drop) with base64 storage in MongoDB, inline image embedding in Quill rich text, todo image thumbnail strips, a dedicated Gallery view with lightbox, and full CRUD for attached images.",
+  "files_created": [],
+  "files_modified": [
+    "models/Todo.js",
+    "routes/todos.js",
+    "server.js",
+    "public/index.html",
+    "public/css/style.css",
+    "public/js/editor.js",
+    "public/js/app.js",
+    "README.md"
+  ],
+  "run_command": "docker compose up --build",
+  "port": 3000,
+  "smoke_check": "npm install succeeded — 0 vulnerabilities, no new dependencies added",
+  "assumptions_made": [
+    "Gallery mounted at /api/todos/gallery (inside todos router) instead of spec's /api/gallery to avoid adding a new route in server.js",
+    "Description field maxlength validator removed — inline base64 images in Quill HTML would exceed 5000 chars; MongoDB 16MB doc limit is the real constraint",
+    "express.json limit bumped to 50mb — required for base64 image payloads; spec said no server.js changes but this is a hard functional requirement",
+    "Quill inline images embed as base64 directly in description HTML (no separate API call); the image toolbar button in both create and edit forms uses this approach",
+    "DOMPurify uponSanitizeAttribute hook added globally to allow data:image/ URIs in src attributes"
+  ],
+  "open_questions": [],
+  "deviations_from_spec": [
+    "Gallery API path is /api/todos/gallery not /api/gallery (spec said server.js no changes; mounted in todos router instead)",
+    "server.js modified to set express.json body limit to 50mb (spec said no changes but required for image upload to work)",
+    "description field maxlength removed (was 5000; inline images would break that limit)"
+  ]
+}
